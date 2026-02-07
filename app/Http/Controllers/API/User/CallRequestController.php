@@ -1174,7 +1174,7 @@ if ($callData->isFreeSession == 1 && !$callData->is_emergency) {
                         ->get();
                     $wallets = array(
                         'userId' => $callData->userId,
-                        'amount' => (!$callData->isFreeSession || $callData->is_emergency) ? $wallet[0]->amount - $deduction : (($wallet && count($wallet) > 0) ? $wallet[0]->amount : 0),
+                        'amount' => $wallet[0]->amount - $deduction,
                         'createdBy' => $id,
                         'modifiedBy' => $id,
                     );

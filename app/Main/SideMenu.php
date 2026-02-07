@@ -14,11 +14,11 @@ class SideMenu
     public static function menu()
     {
 
-         $professionTitle = DB::table('systemflag')
-                ->where('name', 'professionTitle')
-                ->select('value')
-                ->first();
-            $professionTitle = $professionTitle ? $professionTitle->value : 'Partner';
+        $professionTitle = DB::table('systemflag')
+            ->where('name', 'professionTitle')
+            ->select('value')
+            ->first();
+        $professionTitle = $professionTitle ? $professionTitle->value : 'Partner';
 
         return [
 
@@ -37,19 +37,19 @@ class SideMenu
             ],
             'astrologer-list' => [
                 'icon' => 'target',
-                'title' =>  $professionTitle,
+                'title' => $professionTitle,
                 'sub_menu' => [
-                    'block'.$professionTitle => [
+                    'block' . $professionTitle => [
                         'icon' => 'x',
                         'route_name' => 'blockAstrologer',
                         'params' => "",
-                        'title' => 'Block'.$professionTitle,
+                        'title' => 'Block' . $professionTitle,
                     ],
-                    'manage'.$professionTitle => [
+                    'manage' . $professionTitle => [
                         'icon' => 'folder',
-                        'route_name' =>'astrologers' ,
+                        'route_name' => 'astrologers',
                         'params' => "",
-                        'title' => 'Manage'.$professionTitle,
+                        'title' => 'Manage' . $professionTitle,
                     ],
                     'pendingrequests' => [
                         'icon' => 'circle',
@@ -147,9 +147,10 @@ class SideMenu
                         'params' => "",
                         'title' => 'Horoscope Feedback',
                     ],
-                ]],
+                ]
+            ],
 
-  'puja' => [
+            'puja' => [
                 'icon' => 'aperture',
                 'title' => 'Puja',
                 'sub_menu' => [
@@ -244,35 +245,41 @@ class SideMenu
                 'params' => "",
                 'title' => 'Videos',
             ],
-             'banner-list' => [
+            'banner-list' => [
                 'icon' => 'image',
                 'route_name' => 'banners',
                 'params' => "",
                 'title' => 'Banner Management',
-                ],
+            ],
+            'offer-banner' => [
+                'icon' => 'image',
+                'route_name' => 'offerBanner',
+                'params' => "",
+                'title' => 'Offer Banner',
+            ],
             'stories' => [
                 'icon' => 'play-circle',
                 'route_name' => 'story-list',
                 'params' => "",
                 'title' => 'Stories',
-                ],
-             'notification-list' => [
-                    'icon' => 'bell-ring',
-                    'route_name' => 'notifications',
-                    'params' => "",
-                    'title' => 'Notifications',
-                ],
+            ],
+            'notification-list' => [
+                'icon' => 'bell-ring',
+                'route_name' => 'notifications',
+                'params' => "",
+                'title' => 'Notifications',
+            ],
 
             'earning' => [
                 'icon' => 'dollar-sign',
                 'title' => 'Support Management',
                 'sub_menu' => [
-                   'ticket' => [
-                    'icon' => 'twitch',
-                    'route_name' => 'tickets',
-                    'params' => "",
-                    'title' => 'Support Tickets',
-                ],
+                    'ticket' => [
+                        'icon' => 'twitch',
+                        'route_name' => 'tickets',
+                        'params' => "",
+                        'title' => 'Support Tickets',
+                    ],
                     'faqs' => [
                         'icon' => 'list',
                         'route_name' => 'helpSupport',
@@ -360,6 +367,12 @@ class SideMenu
                 'icon' => 'book-open',
                 'title' => 'Master Settings',
                 'sub_menu' => [
+                    'first-call-offer' => [
+                        'icon' => 'gift', // Isse menu mein ek tohfe ka icon dikhega
+                        'route_name' => 'firstCallOffer', // Ye wahi naam hai jo hum web.php mein denge
+                        'params' => '',
+                        'title' => 'First Call Offer Settings',
+                    ],
                     'customer-profile' => [
                         'icon' => '',
                         'route_name' => 'customerProfile',
@@ -390,7 +403,7 @@ class SideMenu
                         'params' => "",
                         'title' => 'Kundali Price',
                     ],
-                     'referral-settings' => [
+                    'referral-settings' => [
                         'icon' => '',
                         'route_name' => 'referral-settings',
                         'params' => "",
@@ -398,7 +411,7 @@ class SideMenu
                     ],
                 ],
             ],
-             'teammanagement' => [
+            'teammanagement' => [
                 'icon' => 'user',
                 'title' => 'Team Management',
                 'sub_menu' => [

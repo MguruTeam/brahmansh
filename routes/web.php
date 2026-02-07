@@ -77,6 +77,9 @@ use App\Http\Controllers\Admin\TrainingVideoController;
 use App\Http\Controllers\Admin\UserReminderController;
 use App\Http\Controllers\Admin\SendScheduledNotificationsController;
 use App\Http\Controllers\Admin\AdminGetTDSCommissionController;
+use App\Http\Controllers\Admin\FirstCallOfferController;
+use App\Http\Controllers\Admin\OfferBannerController;
+
 
 if (Schema::hasTable('systemflag')) {
     $professionTitle = DB::table('systemflag')
@@ -743,4 +746,12 @@ Route::group(['middleware' => ['web']], function () use($professionTitle) {
     Route::post('/admin/tds-gst/reject', [WithdrawlController::class, 'reject'])->name('tds-gst.reject');
     Route::get('/admin/tds-gst', [WithdrawlController::class, 'getTdsGst'])->name('tds-gst');
 
+
+Route::get('admin/first-call-offer', [FirstCallOfferController::class, 'index'])->name('firstCallOffer');
+Route::post('admin/first-call-offer/update', [FirstCallOfferController::class, 'update'])->name('updateFirstCallOffer');
+
+
+
+Route::get('admin/offer-banner', [OfferBannerController::class, 'index'])->name('offerBanner');
+Route::post('admin/offer-banner/update', [OfferBannerController::class, 'update'])->name('updateOfferBanner');
 });

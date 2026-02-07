@@ -202,7 +202,7 @@ class PaymentController extends Controller
                 'razorpay_payment_id' => $request->razorpay_payment_id,
                 'razorpay_signature'  => $request->razorpay_signature,
             ];
-            //  $api->utility->verifyPaymentSignature($attributes); 
+              $api->utility->verifyPaymentSignature($attributes); 
     
             \DB::beginTransaction();
     

@@ -66,6 +66,8 @@ use App\Http\Controllers\API\User\DefaulterMessageController;
 use App\Http\Controllers\API\User\PujaRecommendController;
 use App\Http\Controllers\API\User\TrainingVideoController;
 use App\Http\Controllers\Admin\SendScheduledNotificationsController;
+use App\Http\Controllers\Admin\OfferBannerController;
+
 
 
 $session = new Session();
@@ -549,4 +551,7 @@ Route::post('getTrainingVideo', [TrainingVideoController::class, 'getTrainingVid
 
 
 Route::post('faq-list',[DashboardController::class, 'faqList'])->name('api.user.faqList');
+
+// Offer Banner Api
+Route::get('getOfferBanner', [OfferBannerController::class, 'getBanner']);
 
